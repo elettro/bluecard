@@ -132,7 +132,7 @@ function resolve(rawPath, search) {
     if (legacyHtml(path)) { target = legacyHtml(path); }
     else if (path === '/robots.txt') target = '/robots.txt';
     else if (/^\/(sitemap.*\.xml|wp-sitemap.*\.xml)$/i.test(path)) target = '/sitemap.xml';
-    else if (/^\/(wp-|feed|comments|author|category|tag|page|xmlrpc)/i.test(path)) target = '/';
+    else if (/^\/(wp-|feed|comments|author|category|tag|page|xmlrpc|docs\/)/i.test(path)) target = '/';
     else { target = path; qs = search; }
   }
   return encodeURI(NEW + target + qs);
