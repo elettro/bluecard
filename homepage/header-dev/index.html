@@ -59,7 +59,7 @@ const variants=[
 ['Nine-Image Community Wall','A collective mosaic of survivor portraits.'],
 ['Filmstrip Selector','Large featured photo with five selectable thumbnails.']
 ];
-const sets=[[2,5,9,13],[3,7,11],[13,15,17,19],[21],[23,25,27],[4,8,12,16,20],[22,26,30,34],[6,10,14,18],[2,4,6,8,10,12,14,16,18],[24,28,30,32,34]];
+const sets=[[2,5,9,13],[3,7,11],[13,21,17,19],[21],[23,25,27],[4,8,12,16,20],[22,26,30,34],[6,10,14,18],[2,4,6,8,10,12,14,16,18],[24,28,30,32,34]];
 function photo(n,loading='lazy'){return '<img src="'+image(n)+'" alt="Portrait from The Blue Card survivor image collection" loading="'+loading+'" decoding="async">'}
 function frame(n){return '<div class="frame">'+photo(n)+'</div>'}
 function visual(i){const s=sets[i],k=i+1;switch(k){
