@@ -65,7 +65,7 @@ function frame(n){return '<div class="frame">'+photo(n)+'</div>'}
 function visual(i){const s=sets[i],k=i+1;switch(k){
 case 1:return '<div class="visual v1">'+frame(s[0])+'<div class="ribbon">'+s.slice(1).map(photo).join('')+'</div></div>';
 case 2:return '<div class="visual v2">'+s.map(frame).join('')+'</div>';
-case 3:return '<div class="visual v3">'+s.map(frame).join('')+'</div>';
+case 3:return '<div class="visual v3">'+s.slice(0,3).map(frame).join('')+'<div class="frame"><img src="/images/survivors/SHINDELMEDIA-57%20%282%29.jpg" alt="Survivors gathered together at a community event" loading="lazy" decoding="async"></div></div>';
 case 4:return '<div class="visual v4">'+frame(s[0])+'</div>';
 case 5:return '<div class="visual v5">'+s.map(frame).join('')+'</div>';
 case 6:return '<div class="visual v6" data-carousel="6"><div class="carousel-shell">'+photo(s[0])+'<div class="slide-controls"><button type="button" data-prev aria-label="Previous survivor image">&#8249;</button><div class="dots" aria-label="Slide position">'+s.map((_,j)=>'<span class="'+(j===0?'active':'')+'"></span>').join('')+'</div><button type="button" data-next aria-label="Next survivor image">&#8250;</button></div></div></div>';
