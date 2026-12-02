@@ -24,7 +24,9 @@ MAX_NEW_PER_RUN = 10   # safety brake: never publish more than this in one run
 
 
 def http(url, data=None, headers=None, method=None):
-    req = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
+    headers = dict(headers or {})
+    headers.setdefault("User-Agent", "bluecard-newsletter-sync/1.0 (+https://bluecard.org)")  # default Python-urllib UA gets a 403 from CC
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode("utf-8") or "null")
