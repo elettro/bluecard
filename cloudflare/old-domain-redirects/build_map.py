@@ -96,7 +96,7 @@ PAGES = {
     # Speakers (deep links open the speaker's profile)
     '/speakers-bureau/': SPEAKERS,
     '/igne-second/': SPEAKERS + '#inge-auerbacher',
-    '/dr-william-freund/': SPEAKERS + '#dr-william-freund',
+    '/dr-william-freund/': SPEAKERS,
     '/olga-spiegel-2/': SPEAKERS + '#olga-spiegel',
     '/tom-jacobson/': SPEAKERS + '#tom-jacobson',
     '/robert-brajer/': SPEAKERS + '#robert-brajer',
