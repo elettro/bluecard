@@ -107,7 +107,7 @@
 <script src="../global-layout.js?v=20260806-3" defer></script>
 <script>
 (() => {
-  const paths = ['../images/speakers-bureau/speakers-bureau-modal.json','../../images/speakers-bureau/speakers-bureau-modal.json'];
+  const paths = ['../images/speakers-bureau/speakers-bureau-modal.json?v=20261209-2','../../images/speakers-bureau/speakers-bureau-modal.json?v=20261209-2'];
   const canonicalSpeakers = [
     { name: 'Inge Auerbacher', slug: 'inge-auerbacher' },
     { name: 'Olga Spiegel', slug: 'olga-spiegel' },
@@ -329,13 +329,13 @@
   (async () => {
     let payload;
     for (const path of paths) {
-      try { const r = await fetch(path); if (r.ok) { payload = parseSpeakerPayload(await r.text()); break; } } catch (_) {}
+      try { const r = await fetch(path, { cache: 'no-store' }); if (r.ok) { payload = parseSpeakerPayload(await r.text()); break; } } catch (_) {}
     }
     let source = parseSpeakers(payload);
     const canonicalBySlug = new Map(canonicalSpeakers.map((speaker) => [speaker.slug, speaker.name]));
     speakers = source
       .map((s) => ({ ...s, slug: s.slug ? slugify(s.slug) : slugify(s.name || '') }))
-      .filter((s) => s.name)
+      .filter((s) => s.name && canonicalBySlug.has(s.slug))
       .map((s) => ({ ...s, name: canonicalBySlug.get(s.slug) || s.name }))
       .slice(0, 11)
       .map(normalizeSpeakerImages);
