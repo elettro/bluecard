@@ -263,9 +263,11 @@
       <h2>Send Us a Message</h2>
       <p class="bc-form-subtext">Share your questions and we’ll get back to you as soon as possible.</p>
 
-      <form id="bc-contact-form" action="https://formspree.io/f/xaeqeovw" method="POST">
-        <input type="hidden" name="_subject" value="New Blue Card Website Contact Message">
-        <input type="hidden" name="_language" value="en">
+      <form id="bc-contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d2fcf3f3-4879-4c8c-a318-47aa51e45dcf">
+        <input type="hidden" name="subject" value="New Blue Card Website Contact Message">
+        <input type="hidden" name="from_name" value="Blue Card Website">
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="bc-form-group">
           <label for="bc-name">Name</label>
           <input type="text" id="bc-name" name="name" placeholder="Your Name" autocomplete="name" required>
