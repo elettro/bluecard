@@ -101,6 +101,55 @@
     }
   }
 
+  // Email signup CTA above the global footer (Constant Contact form -> "JOIN OUR EMAIL LIST")
+  (function addEmailSignup() {
+    var CTCT_FORM_ID = '8a6c5794-3773-4d96-a0e9-c05739395bc8';
+    var CTCT_M = '4ebbf9c73f31aeae9ec1f0bb2a432f8f';
+    var footer = document.getElementById('bc-global-footer');
+    if (!footer || document.getElementById('bc-email-signup')) return;
+    // Pages that already embed the form (newsletter posts) keep their own block.
+    if (document.querySelector('.ctct-inline-form[data-form-id="' + CTCT_FORM_ID + '"]')) return;
+
+    if (!document.getElementById('bc-email-signup-style')) {
+      var style = document.createElement('style');
+      style.id = 'bc-email-signup-style';
+      style.textContent = [
+        '#bc-email-signup{background:#edf6ff;border-top:1px solid #d6e6f7;font-family:Arial,Helvetica,sans-serif;color:#0d2f57}',
+        '#bc-email-signup .bc-signup-inner{max-width:1280px;margin:0 auto;padding:48px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:40px;align-items:center}',
+        '#bc-email-signup h2{margin:0 0 10px;color:#0057a8;font-size:30px;line-height:1.2;font-weight:700}',
+        '#bc-email-signup p{margin:0;font-size:17px;line-height:1.6;color:#16324f}',
+        '#bc-email-signup .ctct-form-defaults{padding:0!important;background:transparent!important}',
+        '#bc-email-signup .ctct-form-header,#bc-email-signup .ctct-form-text{display:none!important}',
+        '#bc-email-signup .ctct-form-label{color:#0d2f57!important;font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important}',
+        '#bc-email-signup .ctct-form-element{border:1px solid #9fb9d6!important;border-radius:5px!important;font-size:16px!important}',
+        '#bc-email-signup .ctct-form-button{background:#0057a8!important;border-color:#0057a8!important;border-radius:5px!important;font-weight:700!important;font-family:Arial,Helvetica,sans-serif!important}',
+        '#bc-email-signup .ctct-form-button:hover{background:#00427d!important;border-color:#00427d!important}',
+        '#bc-email-signup .ctct-form-footer,#bc-email-signup .ctct-gdpr-text{font-size:12px!important;color:#5d7188!important}',
+        '@media (max-width:767px){#bc-email-signup .bc-signup-inner{grid-template-columns:1fr;gap:20px;padding:36px 20px;text-align:center}#bc-email-signup h2{font-size:24px}}'
+      ].join('\n');
+      document.head.appendChild(style);
+    }
+
+    var section = document.createElement('section');
+    section.id = 'bc-email-signup';
+    section.setAttribute('aria-labelledby', 'bc-email-signup-title');
+    section.innerHTML = '<div class="bc-signup-inner"><div class="bc-signup-copy">' +
+      '<h2 id="bc-email-signup-title">Join Our Email List</h2>' +
+      '<p>Survivor stories, impact updates and ways to help, delivered to your inbox from The Blue Card.</p>' +
+      '</div><div class="bc-signup-form"><div class="ctct-inline-form" data-form-id="' + CTCT_FORM_ID + '"></div></div></div>';
+    footer.parentNode.insertBefore(section, footer);
+
+    if (!document.getElementById('signupScript')) {
+      window._ctct_m = CTCT_M;
+      var ctct = document.createElement('script');
+      ctct.id = 'signupScript';
+      ctct.src = 'https://static.ctctcdn.com/js/signup-form-widget/current/signup-form-widget.min.js';
+      ctct.async = true;
+      ctct.defer = true;
+      document.body.appendChild(ctct);
+    }
+  })();
+
   var footerTarget = document.getElementById('bc-global-footer');
   if (footerTarget) {
     footerTarget.innerHTML = `
