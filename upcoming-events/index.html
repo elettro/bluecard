@@ -6,53 +6,36 @@
   <title>Upcoming Events | The Blue Card</title>
   <link rel="stylesheet" href="../global-layout.css?v=20260806-1536" /><style>@media (max-width:1099px){#bc-global-nav{min-height:179px}}@media (max-width:767px){#bc-global-nav{min-height:174px}}</style>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f3f4f6;
-      color: #1f2937;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 32px 20px 40px;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0 0 24px;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-    }
-
-    .placeholder-image {
-      width: min(100%, 900px);
-      height: auto;
-      display: block;
-      margin: 0 auto 28px;
-      border-radius: 12px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
-      background: #ffffff;
-    }
-
-    .past-events-btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 8px;
-      background: #1d4ed8;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .past-events-btn:hover,
-    .past-events-btn:focus-visible {
-      background: #1e40af;
-    }
+    :root{--event-blue:#0d5ea8;--event-navy:#0a3f73;--event-text:#16324d;--event-muted:#526b83;--event-line:#d5e4f1;--event-bg:#f5f9fe}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--event-bg);color:var(--event-text)}
+    .events-page{max-width:1180px;margin:auto;padding:clamp(32px,5vw,64px) 20px 60px}
+    .events-intro{text-align:center;max-width:800px;margin:0 auto 36px}
+    .events-intro h1{margin:0 0 14px;font-size:clamp(2.25rem,5vw,3.65rem);line-height:1.08;color:var(--event-navy)}
+    .events-intro p{font-size:clamp(1.05rem,2vw,1.2rem);line-height:1.55;color:var(--event-muted);margin:0}
+    .event-list{display:grid;gap:24px}
+    .event-card{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);background:white;border:1px solid var(--event-line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px rgba(19,70,115,.08)}
+    .event-flyer{display:flex;align-items:center;justify-content:center;padding:20px;background:#eaf2f9}
+    .event-flyer a{display:block;width:100%;max-width:320px;line-height:0}
+    .event-flyer img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 12px rgba(12,42,75,.16)}
+    .event-info{padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+    .event-date{display:inline-block;margin:0 0 12px;color:var(--event-blue);font-size:1rem;font-weight:700;line-height:1.35}
+    .event-info h2{margin:0 0 10px;font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.2;color:var(--event-navy)}
+    .event-subtitle{margin:0 0 13px;color:var(--event-muted);font-size:1.05rem;font-weight:700;line-height:1.45}
+    .event-info p{margin:0 0 12px;line-height:1.6;font-size:1.04rem}
+    .event-location{font-weight:700}
+    .event-info .event-deadline{background:#eef5fc;border-left:3px solid var(--event-blue);padding:10px 14px;color:var(--event-navy);font-size:.98rem;width:100%;box-sizing:border-box;margin:4px 0 19px}
+    .event-info .event-deadline.expired{background:#fff5e7;border-color:#a66215;color:#6c3d08}
+    .event-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .event-cta{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:11px 17px;background:var(--event-blue);color:#fff;font-size:1rem;font-weight:700;border-radius:8px;text-decoration:none;border:1px solid var(--event-blue);box-sizing:border-box;text-align:center}
+    .event-cta.secondary{background:#fff;color:var(--event-navy);border-color:#93b4d1}
+    .event-cta:hover{background:var(--event-navy);color:#fff;border-color:var(--event-navy)}
+    .event-cta:focus-visible,.event-flyer a:focus-visible{outline:3px solid #005eb8;outline-offset:4px}
+    .past-events{margin:34px auto 0;text-align:center}
+    @media(max-width:720px){.events-page{padding:30px 14px 44px}.events-intro{margin-bottom:24px}.event-card{grid-template-columns:1fr}.event-flyer{padding:16px}.event-flyer a{max-width:345px}.event-actions{width:100%}.event-cta{flex:1 1 auto}.event-info{padding:22px}}
   </style>
-<meta name="description" content="Find upcoming Blue Card events that support Holocaust survivors, and learn how you can take part and get involved.">
+<meta name="description" content="Explore upcoming Blue Card events, register for cultural gatherings, Holocaust education programs and events honoring survivors.">
 <meta property="og:title" content="Upcoming Events | The Blue Card">
-<meta property="og:description" content="Find upcoming Blue Card events that support Holocaust survivors, and learn how you can take part and get involved.">
+<meta property="og:description" content="Explore upcoming Blue Card events, register for cultural gatherings, Holocaust education programs and events honoring survivors.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bluecard.org/upcoming-events/">
 <meta property="og:site_name" content="The Blue Card">
@@ -60,11 +43,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bluecard.org/images/share/blue-card-share.png">
 <meta name="twitter:title" content="Upcoming Events | The Blue Card">
-<meta name="twitter:description" content="Find upcoming Blue Card events that support Holocaust survivors, and learn how you can take part and get involved.">
+<meta name="twitter:description" content="Explore upcoming Blue Card events, register for cultural gatherings, Holocaust education programs and events honoring survivors.">
 <link rel="canonical" href="https://bluecard.org/upcoming-events/">
 <script type="application/ld+json" data-seo-schema="true">{"@context":"https://schema.org","@type":["Organization","NGO"],"@id":"https://bluecard.org/#organization","name":"The Blue Card","alternateName":"The Blue Card, Inc.","url":"https://bluecard.org/","logo":"https://bluecard.org/images/logo/blue-card-logo-fullsize-.png","description":"The Blue Card is a New York-based nonprofit that provides financial assistance, emergency aid, health support and essential programs to Holocaust survivors in need in the United States.","foundingDate":"1934","taxID":"13-1623910","nonprofitStatus":"https://schema.org/Nonprofit501c3","address":{"@type":"PostalAddress","streetAddress":"171 Madison Avenue, Suite 1405","addressLocality":"New York","addressRegion":"NY","postalCode":"10016","addressCountry":"US"},"contactPoint":[{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-212-239-2251","areaServed":"US","availableLanguage":"English"}],"sameAs":["https://www.facebook.com/TheBlueCard/","https://www.instagram.com/bluecard1934/","https://twitter.com/TheBlueCard","https://www.linkedin.com/company/the-blue-card-inc/","https://www.youtube.com/channel/UCHKI9z16MJZ5v6vsxnqEbgw","https://www.guidestar.org/profile/13-1623910","https://en.wikipedia.org/wiki/The_Blue_Card"],"potentialAction":{"@type":"DonateAction","name":"Donate to The Blue Card","target":"https://bluecard.org/donate/"}}</script>
 <script type="application/ld+json" data-seo-schema="true">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://bluecard.org/#website", "url": "https://bluecard.org/", "name": "The Blue Card", "publisher": {"@id": "https://bluecard.org/#organization"}}</script>
-<script type="application/ld+json" data-seo-schema="true">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://bluecard.org/upcoming-events/#webpage", "url": "https://bluecard.org/upcoming-events/", "name": "Upcoming Events", "description": "Find upcoming Blue Card events that support Holocaust survivors, and learn how you can take part and get involved.", "isPartOf": {"@id": "https://bluecard.org/#website"}, "publisher": {"@id": "https://bluecard.org/#organization"}}</script>
+<script type="application/ld+json" data-seo-schema="true">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://bluecard.org/upcoming-events/#webpage", "url": "https://bluecard.org/upcoming-events/", "name": "Upcoming Events", "description": "Explore upcoming Blue Card events, register for cultural gatherings, Holocaust education programs and events honoring survivors.", "isPartOf": {"@id": "https://bluecard.org/#website"}, "publisher": {"@id": "https://bluecard.org/#organization"}}</script>
 <script type="application/ld+json" data-seo-schema="true">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bluecard.org/"}, {"@type": "ListItem", "position": 2, "name": "Upcoming Events", "item": "https://bluecard.org/upcoming-events/"}]}</script>
 <script type="application/ld+json" data-seo-schema="true">{"@context": "https://schema.org", "@type": "CollectionPage", "@id": "https://bluecard.org/upcoming-events/#collection", "name": "Upcoming Events", "description": "This page lists upcoming events content from The Blue Card.", "url": "https://bluecard.org/upcoming-events/", "isPartOf": {"@id": "https://bluecard.org/#website"}, "publisher": {"@id": "https://bluecard.org/#organization"}}</script>
 <link href="/favicon.ico" rel="icon" sizes="any"/>
@@ -74,14 +57,64 @@
 </head>
 <body>
   <header id="bc-global-nav" aria-label="Global site navigation"></header>
-  <main>
-    <h1>Upcoming Events</h1>
-    <img
-      class="placeholder-image"
-      src="../images/upcoming-events/2026-upcoming-events-coming-soon-placeholder-when-no-events.png"
-      alt="Upcoming events coming soon"
-    />
-    <a class="past-events-btn" href="https://bluecard.org/past-events/">View Past Events</a>
+  <main class="events-page" id="main-content">
+    <div class="events-intro">
+      <h1>Upcoming Events</h1>
+      <p>Join The Blue Card for community gatherings, cultural programs and educational events honoring Holocaust survivors and supporting our mission.</p>
+    </div>
+    <section class="event-list" aria-label="Upcoming events in chronological order">
+      <article class="event-card" id="here-there-are-blueberries">
+        <div class="event-flyer"><a href="https://www.jotform.com/uploads/milana958/form_files/Blue_Card_Here_There_Are_Blueberries_December_24-6b23f39e173a76.29371625.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Here There Are Blueberries flyer"><img src="https://www.jotform.com/uploads/milana958/form_files/Blue_Card_Here_There_Are_Blueberries_December_24-6b23f39e173a76.29371625.png" width="816" height="1056" alt="Blue Card invitation to Here There Are Blueberries on December 24 at 2 PM. Ticket request deadline December 18." /></a></div>
+        <div class="event-info">
+          <time class="event-date" datetime="2026-12-24T14:00:00-05:00">Thursday, December 24, 2026 · 2:00 PM ET</time>
+          <h2>Here There Are Blueberries</h2>
+          <p class="event-subtitle">Broadway performance</p>
+          <p class="event-location">Ethel Barrymore Theatre<br>243 West 47th Street, New York, NY 10036</p>
+          <p>Join The Blue Card for an afternoon performance of the documentary play, which explores a historical photograph album and the questions it raises about the Holocaust.</p>
+          <p class="event-deadline expired"><strong>Ticket request deadline: December 18, 2026 (passed).</strong><br>The Blue Card confirms availability. Please check with the organization before making plans.</p>
+          <div class="event-actions"><a class="event-cta" href="https://form.jotform.com/263485264501053" target="_blank" rel="noopener noreferrer">View Ticket Request Form</a></div>
+        </div>
+      </article>
+      <article class="event-card" id="big-apple-circus">
+        <div class="event-flyer"><a href="https://www.jotform.com/uploads/milana958/form_files/Blue_Card_Big_Apple_Circus_January_10-6b23f399a0d839.32431281.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Big Apple Circus flyer"><img src="https://www.jotform.com/uploads/milana958/form_files/Blue_Card_Big_Apple_Circus_January_10-6b23f399a0d839.32431281.png" width="816" height="1056" loading="lazy" alt="Blue Card invitation to the Big Apple Circus on January 10 at 2:30 PM for donors and board members. RSVP by December 31." /></a></div>
+        <div class="event-info">
+          <time class="event-date" datetime="2027-01-10T14:30:00-05:00">Sunday, January 10, 2027 · 2:30 PM ET</time>
+          <h2>The Big Apple Circus with Survivors</h2>
+          <p class="event-subtitle">An afternoon for donors and board members</p>
+          <p class="event-location">Marx Brothers Playground<br>East 96th Street between First and Second Avenues, New York, NY</p>
+          <p>The Blue Card invites donors and board members to enjoy an afternoon of acrobatics and entertainment alongside Holocaust survivors. Attendance is subject to confirmation by The Blue Card.</p>
+          <p class="event-deadline"><strong>RSVP by December 31, 2026.</strong></p>
+          <div class="event-actions"><a class="event-cta" href="https://form.jotform.com/263486816815065" target="_blank" rel="noopener noreferrer">RSVP for the Circus</a></div>
+        </div>
+      </article>
+      <article class="event-card" id="teacher-training">
+        <div class="event-flyer"><a href="/pdfs/Blue-Card-Teacher-Training.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the Holocaust Education Teacher Training flyer as a PDF"><img src="/images/upcoming-events/Blue-Card-Teacher-Training.webp" width="1200" height="1553" loading="lazy" alt="The Blue Card and Echoes &amp; Reflections flyer: Holocaust Education and Contemporary Antisemitism. January 18, 2027, 10 AM to 3 PM. RSVP by January 12 at events@bluecard.org." /></a></div>
+        <div class="event-info">
+          <time class="event-date" datetime="2027-01-18T10:00:00-05:00">Monday, January 18, 2027 · 10:00 AM–3:00 PM ET</time>
+          <h2>Holocaust Education Teacher Training</h2>
+          <p class="event-subtitle">Holocaust Education and Contemporary Antisemitism</p>
+          <p class="event-location">Manhattan, New York · Address provided upon RSVP</p>
+          <p>Join The Blue Card and Echoes &amp; Reflections on Martin Luther King Jr. Day for a free professional development program. Experience The Blue Card’s interactive Holocaust survivor hologram, followed by an educator workshop on recognizing and combating contemporary antisemitism.</p>
+          <p>Eligible for continuing education credits. A light breakfast and lunch will be served.</p>
+          <p class="event-deadline"><strong>RSVP by Tuesday, January 12, 2027.</strong><br>Email <a href="mailto:events@bluecard.org">events@bluecard.org</a> to register.</p>
+          <div class="event-actions"><a class="event-cta" href="mailto:events@bluecard.org?subject=January%2018%20Holocaust%20Education%20Teacher%20Training%20RSVP">RSVP by Email</a><a class="event-cta secondary" href="/pdfs/Blue-Card-Teacher-Training.pdf" target="_blank" rel="noopener noreferrer">View Flyer (PDF)</a></div>
+        </div>
+      </article>
+      <article class="event-card" id="evening-honoring-survivors">
+        <div class="event-flyer"><a href="https://www.jotform.com/uploads/milana958/form_files/Blue_Card_January_27_Reception_RSVP-6b252d4d0ee881.04923361.png" target="_blank" rel="noopener noreferrer" aria-label="Open the An Evening with Holocaust Survivors flyer"><img src="https://www.jotform.com/uploads/milana958/form_files/Blue_Card_January_27_Reception_RSVP-6b252d4d0ee881.04923361.png" width="816" height="1056" loading="lazy" alt="Blue Card reception honoring Holocaust survivors on January 27, 2027. Reception at 5:30 PM, screening at 6:30 PM. RSVP by December 31 for the reception. Separate screening ticket required." /></a></div>
+        <div class="event-info">
+          <time class="event-date" datetime="2027-01-27T17:30:00-05:00">Wednesday, January 27, 2027 · 5:30 PM ET</time>
+          <h2>An Evening Honoring Survivors + Film Screening</h2>
+          <p class="event-subtitle">International Holocaust Remembrance Day</p>
+          <p class="event-location">The Streicker Center at Temple Emanu-El<br>1 East 65th Street, New York, NY 10065</p>
+          <p><strong>5:30 PM:</strong> The Blue Card reception honoring Holocaust survivors.<br><strong>6:30 PM:</strong> Free screening of <em>Follow Me</em>, a documentary on survivor Gidon Lev, with a discussion featuring Lev and filmmaker Yaniv Rokah.</p>
+          <p>Attend either program or both. The screening requires a separate free ticket from The Streicker Center.</p>
+          <p class="event-deadline"><strong>Reception RSVP deadline: December 31, 2026.</strong><br>Space is limited. The Blue Card will confirm reception RSVPs by email.</p>
+          <div class="event-actions"><a class="event-cta" href="https://form.jotform.com/263486411316052" target="_blank" rel="noopener noreferrer">RSVP for Reception</a><a class="event-cta secondary" href="https://streicker.nyc/event/follow-me/" target="_blank" rel="noopener noreferrer">Reserve Free Screening Ticket</a></div>
+        </div>
+      </article>
+    </section>
+    <div class="past-events"><a class="event-cta secondary" href="/past-events/">View Past Events</a></div>
   </main>
   <footer id="bc-global-footer" aria-label="Global site footer"></footer>
 
