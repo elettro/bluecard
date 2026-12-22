@@ -453,7 +453,7 @@ ents</a><a style="flex:1;display:flex;flex-direction:column;align-items:center;g
 </main><footer class="sheet-footer"><div><div class="foot-head">Turn shared event moments into meaningful support.</div><p>Proposed 2027 integration | Illustrative products and event workflows.</p></div></footer></section></div><aside class="floating-remote" aria-label="Phone remote"><div class="qr-wrap"><a href="?remote=1" class="qr-anchor" aria-label="Open presentation phone remote"><img class="qr-static" src="assets/remote-qr.png" alt="QR code for the presentation phone controller"><span class="qr-live"></span></a><small class="qr-label">Scan for phone remote</small><span class="session-code">Enter display code</span></div></aside><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script>(() => {
 const q=new URLSearchParams(location.search), remote=q.has('remote')||q.has('c'), labels=['Website renovation','Technical foundation','2027 mobile app','Social media support','MultiCam integration'];
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));let index=0,fit=false,activeConn=null,peer=null;
-const pages=$$('.sheet');
+const pages=$('.sheet');const controllers=new Set();
 function resize(){
  if(remote)return;
  let head=$('.topbar').offsetHeight;
@@ -463,9 +463,9 @@ function resize(){
  if(fit){$('.deck').style.height='calc(100dvh - '+head+'px)'}
  else $('.deck').style.height='';
 }
-function show(i,scroll=true){index=Math.max(0,Math.min(4,Number(i)||0));pages.forEach((el,j)=>el.classList.toggle('current',index===j));$$('[data-jump]').forEach(el=>el.classList.toggle('active',Number(el.dataset.jump)===index));if(scroll&&!fit){pages[index].scrollIntoView({behavior:'smooth',block:'start'});}if(activeConn?.open)try{activeConn.send({type:'state',index});}catch{}}
+function show(i,scroll=true){index=Math.max(0,Math.min(4,Number(i)||0));pages.forEach((el,j)=>el.classList.toggle('current',index===j));$$('[data-jump]').forEach(el=>el.classList.toggle('active',Number(el.dataset.jump)===index));if(scroll&&!fit){pages[index].scrollIntoView({behavior:'smooth',block:'start'});}for(const c of controllers)if(c.open)try{c.send({type:'state',index});}catch{}}
 function toggleFit(){fit=!fit;document.body.classList.toggle('fit',fit);$('#fit').textContent=fit?'Scroll view':'Fit page';resize();show(index,!fit);}
-function status(s){for(const el of $('.session-code')){el.textContent=s;el.classList.toggle('connected',s.endsWith('• connected'))}}
+function status(s){for(const el of $('.session-code')){el.textContent=s;el.classList.toggle('connected',/• \d+ connected$/.test(s))}}
 function validCode(v){return /^\d{6}$/.test(v)}
 function makeCode(){return String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)}
 function setupDisplay(){
@@ -477,12 +477,11 @@ function setupDisplay(){
  peer=new Peer('bluecard-board-'+code);
  peer.on('open',()=>status(code+' • ready'));
  peer.on('connection',c=>{
-  if(activeConn?.open){c.close();return}
-  activeConn=c;
-  c.on('open',()=>{status(code+' • connected');c.send({type:'state',index})});
+  const refresh=()=>{const n=[...controllers].filter(x=>x.open).length;status(code+' • '+(n?n+' connected':'ready'))};
+  c.on('open',()=>{controllers.add(c);refresh();c.send({type:'state',index})});
   c.on('data',d=>{if(!d||typeof d!=='object')return;if(d.type==='page'&&Number.isInteger(d.index)&&d.index>=0&&d.index<5)show(d.index);else if(d.type==='step'&&[1,-1].includes(d.delta))show(index+d.delta);else if(d.type==='scroll'&&typeof d.delta==='number'&&!fit)window.scrollBy({top:Math.max(-1000,Math.min(1000,d.delta)),behavior:'smooth'});else if(d.type==='fit')toggleFit()});
-  c.on('close',()=>{if(activeConn===c)activeConn=null;status(code+' • ready')});
-  c.on('error',()=>status(code+' • connection issue'));
+  c.on('close',()=>{controllers.delete(c);refresh()});
+  c.on('error',()=>{controllers.delete(c);refresh();c.close()});
  });
  peer.on('error',e=>status('Remote unavailable • reload'));
  peer.on('disconnected',()=>{status('Remote reconnecting');try{peer.reconnect()}catch{}});
